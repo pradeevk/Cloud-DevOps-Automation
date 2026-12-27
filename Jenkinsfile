@@ -4,7 +4,12 @@ pipeline {
 
     options {
         timestamps()
-        timeout(time: 20, unit: 'MINUTES')
+        timeout(time: 30, unit: 'MINUTES')
+    }
+
+    environment {
+        IMAGE_NAME = 'devops-platform'
+        IMAGE_TAG = 'latest'
     }
 
     stages {
@@ -37,6 +42,18 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG Backend'
+            }
+        }
+
+        stage('Docker Verify') {
+            steps {
+                sh 'docker images $IMAGE_NAME'
+            }
+        }
     }
 
     post {
@@ -46,7 +63,7 @@ pipeline {
 
         success {
             archiveArtifacts artifacts: 'Backend/target/*.jar', fingerprint: true
-            echo 'Build, tests and packaging completed successfully'
+            echo 'CI pipeline completed successfully'
         }
 
         failure {
