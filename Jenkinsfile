@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -22,7 +21,8 @@ pipeline {
         stage('Build') {
             steps {
                 dir('Backend') {
-                    sh 'mvn -B clean compile'
+                    sh 'chmod +x mvnw'
+                    sh './mvnw -B clean compile'
                 }
             }
         }
@@ -30,7 +30,7 @@ pipeline {
         stage('Test') {
             steps {
                 dir('Backend') {
-                    sh 'mvn -B test'
+                    sh './mvnw -B test'
                 }
             }
         }
@@ -38,7 +38,7 @@ pipeline {
         stage('Package') {
             steps {
                 dir('Backend') {
-                    sh 'mvn -B package -DskipTests'
+                    sh './mvnw -B package -DskipTests'
                 }
             }
         }
