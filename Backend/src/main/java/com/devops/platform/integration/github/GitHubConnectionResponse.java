@@ -1,4 +1,9 @@
-package com.devops.platform.integration.github;
 
-public class GitHubConnectionResponse {
+package com.devops.platform.integration.github.dto;
+
+public record GitHubConnectionResponse(
+        boolean connected,
+        String username,
+        Long githubId
+) {
 }

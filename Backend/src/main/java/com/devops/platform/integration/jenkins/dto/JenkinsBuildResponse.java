@@ -1,4 +1,9 @@
+
 package com.devops.platform.integration.jenkins.dto;
 
-public class JenkinsBuildResponse {
+public record JenkinsBuildResponse(
+        String message,
+        String queueUrl,
+        String buildRecordId
+) {
 }

@@ -1,4 +1,3 @@
-
 package com.devops.platform.repository;
 
 import com.devops.platform.entity.User;
@@ -9,6 +8,8 @@ import java.util.Optional;
 public interface UserRepository extends MongoRepository<User, String> {
 
     Optional<User> findByEmailIgnoreCase(String email);
+
+    Optional<User> findByGithubUsernameIgnoreCase(String githubUsername);
 
     boolean existsByEmailIgnoreCase(String email);
 }

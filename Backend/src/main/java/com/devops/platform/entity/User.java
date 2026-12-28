@@ -22,6 +22,10 @@ public class User implements UserDetails {
     private String password;
     private Set<Role> roles;
 
+    private String githubUsername;
+    private String githubAccessToken;
+    private Long githubId;
+
     public User() {
     }
 
@@ -85,7 +89,31 @@ public class User implements UserDetails {
         return roles;
     }
 
+    public String getGithubUsername() {
+        return githubUsername;
+    }
+
+    public String getGithubAccessToken() {
+        return githubAccessToken;
+    }
+
+    public Long getGithubId() {
+        return githubId;
+    }
+
     public void setId(String id) {
         this.id = id;
+    }
+
+    public void setGithubUsername(String githubUsername) {
+        this.githubUsername = githubUsername;
+    }
+
+    public void setGithubAccessToken(String githubAccessToken) {
+        this.githubAccessToken = githubAccessToken;
+    }
+
+    public void setGithubId(Long githubId) {
+        this.githubId = githubId;
     }
 }

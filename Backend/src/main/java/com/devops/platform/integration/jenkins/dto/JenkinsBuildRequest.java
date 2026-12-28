@@ -1,4 +1,10 @@
+
 package com.devops.platform.integration.jenkins.dto;
 
-public class JenkinsBuildRequest {
+import jakarta.validation.constraints.NotBlank;
+
+public record JenkinsBuildRequest(
+        @NotBlank String repositoryUrl,
+        @NotBlank String branch
+) {
 }

@@ -1,4 +1,10 @@
 package com.devops.platform.integration.jenkins.enums;
 
-public class BuildStatus {
+public enum BuildStatus {
+    QUEUED,
+    RUNNING,
+    SUCCESS,
+    FAILURE,
+    UNSTABLE,
+    ABORTED
 }
