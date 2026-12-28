@@ -1,9 +1,25 @@
+
 pipeline {
     agent any
 
     options {
         timestamps()
         timeout(time: 30, unit: 'MINUTES')
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+    }
+
+    parameters {
+        string(
+            name: 'REPOSITORY_URL',
+            defaultValue: 'https://github.com/pradeevk/Cloud-DevOps-Automation.git',
+            description: 'GitHub repository URL'
+        )
+        string(
+            name: 'BRANCH',
+            defaultValue: 'main',
+            description: 'Git branch to build'
+        )
     }
 
     environment {
@@ -14,7 +30,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code checked out from GitHub'
+                git branch: params.BRANCH,
+                    url: params.REPOSITORY_URL
             }
         }
 
@@ -58,11 +75,13 @@ pipeline {
 
     post {
         always {
-            junit testResults: 'Backend/target/surefire-reports/*.xml', allowEmptyResults: true
+            junit testResults: 'Backend/target/surefire-reports/*.xml',
+                allowEmptyResults: true
         }
 
         success {
-            archiveArtifacts artifacts: 'Backend/target/*.jar', fingerprint: true
+            archiveArtifacts artifacts: 'Backend/target/*.jar',
+                fingerprint: true
             echo 'CI pipeline completed successfully'
         }
 
